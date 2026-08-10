@@ -1,4 +1,4 @@
-import { S, experimental_createEffect } from "envio";
+import { S, createEffect } from "envio";
 import { createPublicClient, http, parseAbi } from "viem";
 
 // Create a public client for reading contract state
@@ -57,8 +57,9 @@ const BOND_FIXED_TERM_TELLER_ABI = parseAbi([
 ]);
 
 // Effect to get token decimals
-export const getTokenDecimals = experimental_createEffect(
+export const getTokenDecimals = createEffect(
   {
+    rateLimit: false,
     name: "getTokenDecimals",
     input: S.string, // Token contract address
     output: S.number,
@@ -79,8 +80,9 @@ export const getTokenDecimals = experimental_createEffect(
 );
 
 // Effect to get market data for FixedExpiry
-export const getFixedExpiryMarketData = experimental_createEffect(
+export const getFixedExpiryMarketData = createEffect(
   {
+    rateLimit: false,
     name: "getFixedExpiryMarketData",
     input: {
       contractAddress: S.string,
@@ -134,8 +136,9 @@ export const getFixedExpiryMarketData = experimental_createEffect(
 );
 
 // Effect to get market data for FixedTerm
-export const getFixedTermMarketData = experimental_createEffect(
+export const getFixedTermMarketData = createEffect(
   {
+    rateLimit: false,
     name: "getFixedTermMarketData",
     input: {
       contractAddress: S.string,
@@ -189,8 +192,9 @@ export const getFixedTermMarketData = experimental_createEffect(
 );
 
 // Effect to get market metadata for FixedExpiry
-export const getFixedExpiryMarketMetadata = experimental_createEffect(
+export const getFixedExpiryMarketMetadata = createEffect(
   {
+    rateLimit: false,
     name: "getFixedExpiryMarketMetadata",
     input: {
       contractAddress: S.string,
@@ -240,8 +244,9 @@ export const getFixedExpiryMarketMetadata = experimental_createEffect(
 );
 
 // Effect to get market metadata for FixedTerm
-export const getFixedTermMarketMetadata = experimental_createEffect(
+export const getFixedTermMarketMetadata = createEffect(
   {
+    rateLimit: false,
     name: "getFixedTermMarketMetadata",
     input: {
       contractAddress: S.string,
@@ -291,8 +296,9 @@ export const getFixedTermMarketMetadata = experimental_createEffect(
 );
 
 // Effect to get auctioneer from aggregator
-export const getAuctioneer = experimental_createEffect(
+export const getAuctioneer = createEffect(
   {
+    rateLimit: false,
     name: "getAuctioneer",
     input: {
       aggregatorAddress: S.string,
@@ -318,8 +324,9 @@ export const getAuctioneer = experimental_createEffect(
 );
 
 // Effect to get market info for purchase from FixedExpiry Teller
-export const getFixedExpiryMarketInfoForPurchase = experimental_createEffect(
+export const getFixedExpiryMarketInfoForPurchase = createEffect(
   {
+    rateLimit: false,
     name: "getFixedExpiryMarketInfoForPurchase",
     input: {
       tellerAddress: S.string,
@@ -353,8 +360,9 @@ export const getFixedExpiryMarketInfoForPurchase = experimental_createEffect(
 );
 
 // Effect to get market info for purchase from FixedTerm Teller
-export const getFixedTermMarketInfoForPurchase = experimental_createEffect(
+export const getFixedTermMarketInfoForPurchase = createEffect(
   {
+    rateLimit: false,
     name: "getFixedTermMarketInfoForPurchase",
     input: {
       tellerAddress: S.string,
