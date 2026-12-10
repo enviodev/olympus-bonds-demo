@@ -1,9 +1,9 @@
 import { indexer } from "envio";
-import {
-  Market_t,
-  MarketCreatedEvent_t,
-  MarketClosedEvent_t,
-} from "generated/src/db/Entities.gen";
+import type {
+  Market,
+  MarketCreatedEvent,
+  MarketClosedEvent,
+} from "envio";
 import { 
   getTokenDecimals, 
   getFixedExpiryMarketData, 
@@ -43,7 +43,7 @@ indexer.onEvent(
               context.effect(getTokenDecimals, event.params.quoteToken),
             ]);
     
-    const market: Market_t = {
+    const market: Market = {
       id: marketId,
       bondContract: event.srcAddress,
       bondType: BOND_TYPE,
@@ -69,7 +69,7 @@ indexer.onEvent(
       durationActualMilliseconds: undefined,
     };
 
-    const marketCreated: MarketCreatedEvent_t = {
+    const marketCreated: MarketCreatedEvent = {
       id: marketId,
       marketId: event.params.id,
       market_id: marketId,
@@ -114,7 +114,7 @@ indexer.onEvent(
               context.effect(getTokenDecimals, market.quoteToken),
             ]);
 
-    const marketClosed: MarketClosedEvent_t = {
+    const marketClosed: MarketClosedEvent = {
       id: marketId,
       marketId: event.params.id,
       market_id: marketId,
@@ -126,7 +126,7 @@ indexer.onEvent(
     };
 
     // Update the market with closure data and final amounts
-    const updatedMarket: Market_t = {
+    const updatedMarket: Market = {
       ...market,
       closedBlock: BigInt(event.block.number),
       closedDate: getISO8601StringFromTimestamp(BigInt(event.block.timestamp)),

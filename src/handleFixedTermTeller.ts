@@ -1,7 +1,7 @@
 import { indexer } from "envio";
-import {
-  BondPurchase_t,
-} from "generated/src/db/Entities.gen";
+import type {
+  BondPurchase,
+} from "envio";
 import { 
   getTokenDecimals, 
   getAuctioneer, 
@@ -53,7 +53,7 @@ indexer.onEvent(
     const entityId = event.transaction.hash + "-" + event.logIndex.toString();
     const vestingTimestamp = BigInt(marketInfo.vesting);
     
-    const entity: BondPurchase_t = {
+    const entity: BondPurchase = {
       id: entityId,
       date: getISO8601StringFromTimestamp(BigInt(event.block.timestamp)),
       block: BigInt(event.block.number),
